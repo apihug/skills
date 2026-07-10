@@ -216,6 +216,6 @@ Validation Result: {{PASS/FAIL}}
 
 **If FAIL:** List specific failures and required actions before dev-story can proceed
 
-**If PASS:** Story ready for `apihug-dev-story` workflow implementation
+**If PASS:** Story ready for `bmad-dev-story` workflow implementation
 
 **If Forbidden Rules Violated:** HALT - Fix violations immediately before proceeding

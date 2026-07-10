@@ -2,7 +2,7 @@
 
 Status: ready-for-dev
 
-<!-- Note: Validation is optional. Run validate-create-story for quality check before dev-story. -->
+<!-- Note: Validation is optional. Run bmad-create-story validate intent before bmad-dev-story. -->
 
 ## ApiHug Constraints (MUST FOLLOW)
 

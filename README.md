@@ -83,20 +83,13 @@ skills/
 │   ├── apihug-impl-front-vben-guide.md           # Frontend (Vben Admin) rules
 │   └── rules.csv                      # Rule manifest
 ├── skills/                         # BMAD skill workflows
-│   ├── apihug-create-story/           # Story creation skill
-│   │   ├── SKILL.md                   # Skill definition
-│   │   ├── workflow.md                # Execution steps
-│   │   └── template.md                # Story template
-│   ├── apihug-dev-story/              # Story implementation skill
-│   │   ├── SKILL.md
-│   │   ├── workflow.md
-│   │   └── steps/                     # Implementation phases
-│   ├── apihug-proto-review/           # Proto design review skill
-│   ├── apihug-impl-review/            # Implementation review skill
-│   └── apihug-domain-strategic-design # Create or refine a DDD strategic design context-map.md
-│   └── apihug-domain-tactical-design  # Generate, review, and refine domain tactical design documents
-│   └── apihug-docs-readme             # Initialize or update docs/README.md 
+│   ├── apihug-domain-strategic-design # Create or refine a DDD strategic design context-map.md
+│   ├── apihug-domain-tactical-design  # Generate, review, and refine domain tactical design documents
+│   ├── apihug-docs-readme             # Initialize or update docs/README.md
+│   ├── vben-expert/                   # Vben Admin frontend expert skill
 │   └── apihug.skill-manifest.csv      # Skill registry
+│   # Story create/dev/review: use BMAD bmad-create-story / bmad-dev-story / bmad-code-review
+│   # with ApiHug overlays + gates under _bmad/custom/ (no apihug-*-story / apihug-*-review skills)
 └── spring-extension/                  # Spring framework integration modules
     ├── it-common-spring.md            # Base abstractions (Customer, SecurityContext)
     ├── it-common-spring-core.md       # Exception handling, validation, aspects
@@ -702,10 +695,9 @@ For structured AI-driven development, use BMAD workflows:
 | `bmad-product-brief` | `/bmad-product-brief` | Capture strategic vision |
 | `bmad-create-prd` | `/bmad-create-prd` | Define requirements (FRs/NFRs) |
 | `bmad-create-epics-and-stories` | `/bmad-create-epics-and-stories` | Break into implementable work |
-| `apihug-create-story` | `/apihug-create-story` | Prepare story with ApiHug context |
-| `apihug-dev-story` | `/apihug-dev-story` | Implement story (backend + frontend) |
-| `apihug-proto-review` | `/apihug-proto-review` | Review proto against design rules |
-| `apihug-impl-review` | `/apihug-impl-review` | Review implementation against golden rules |
+| `bmad-create-story` | `/bmad-create-story` | Prepare story (ApiHug via `_bmad/custom`) |
+| `bmad-dev-story` | `/bmad-dev-story` | Implement story (ApiHug via `_bmad/custom`) |
+| `bmad-code-review` | `/bmad-code-review` | Peer review + ApiHug proto/impl gates |
 | `bmad-code-review` | `/bmad-code-review` | Validate implementation quality |
 
 ---
@@ -824,11 +816,9 @@ Analysis → Plan → Solutioning → Implementation → Review → Retrospectiv
 | **Solutioning** | `bmad-create-architecture` | `architecture.md` (ADRs) |
 | **Solutioning** | `bmad-create-epics-and-stories` | Epic files with stories |
 | **Gate Check** | `bmad-check-implementation-readiness` | PASS/CONCERNS/FAIL |
-| **Implementation** | `apihug-create-story` | `story-[slug].md` |
-| **Implementation** | `apihug-dev-story` | Working code + tests |
-| **Review** | `apihug-proto-review` | Proto approval/changes |
-| **Review** | `apihug-impl-review` | Implementation approval |
-| **Review** | `bmad-code-review` | Quality validation |
+| **Implementation** | `bmad-create-story` | `story-[slug].md` (ApiHug overlay) |
+| **Implementation** | `bmad-dev-story` | Working code + tests (ApiHug overlay) |
+| **Review** | `bmad-code-review` | Quality + ApiHug compliance |
 | **Retrospective** | `bmad-retrospective` | Lessons learned |
 
 For details, see [BMAD Method Documentation](https://docs.bmad-method.org/).

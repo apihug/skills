@@ -1,0 +1,28 @@
+# Team override for bmad-code-review — ApiHug (sparse)
+#
+# Final peer review still runs Blind Hunter + Edge Case Hunter + Acceptance Auditor.
+# This overlay adds an ApiHug compliance pass (proto + impl gates) on the same change set.
+# Mid-dev gates live in apihug-dev-playbook.md — do not replace those with this skill alone.
+
+[workflow]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/apihug-impl-constraints.md",
+  "file:{project-root}/_bmad/custom/apihug-proto-review-gate.md",
+  "file:{project-root}/_bmad/custom/apihug-impl-review-gate.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-api-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-database-modeling-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-enum-error-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-golden-rule.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-front-vben-guide.md",
+  "This project is ApiHug contract-first. After Blind Hunter / Edge Case Hunter / Acceptance Auditor, also run ApiHug proto and impl compliance gates on touched .proto and Java/trait files.",
+  "ApiHug CRITICAL findings are blocking — treat them as must-fix before approving the review.",
+]
+
+activation_steps_append = [
+  "ApiHug code-review overlay: Confirm gate files exist under {project-root}/_bmad/custom/ (apihug-proto-review-gate.md, apihug-impl-review-gate.md, apihug-impl-constraints.md) and rules under {project-root}/_bmad/apihug/rules/. If missing, HALT and report paths.",
+  "When Blind Hunter / Edge Case Hunter prompts are built, append also_consider: enforce ApiHug NEVER/FORBIDDEN rules from apihug-impl-constraints.md and the loaded proto/impl guides (pageable, Empty+parameters, no domain import in api, no query in ServiceImpl, no RBAC in code, no src/generated edits, etc.).",
+  "After parallel hunter layers complete and before or during triage: run an ApiHug compliance pass — apply apihug-proto-review-gate.md to any changed .proto paths and apihug-impl-review-gate.md to any changed ServiceImpl/Repository/DomainService (and frontend guide if Vue files changed). Merge CRITICAL/WARNING/INFO into the triage set; CRITICAL must appear as must-fix.",
+]
+
+on_complete = "If ApiHug CRITICAL findings remain, tell the user to fix and re-run bmad-dev-story / wire / build before merging. Otherwise remind them to update story review follow-ups if any."

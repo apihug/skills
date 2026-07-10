@@ -21,16 +21,28 @@ Since BMAD [6.0](https://docs.bmad-method.org/roadmap/) all move to skill Archit
 | Solutioning    | `bmad-create-epics-and-stories`       | Break requirements into implementable work                       | Epic files with stories              |
 | Solutioning    | `bmad-check-implementation-readiness` | Gate check before implementation                                 | PASS/CONCERNS/FAIL decision          |
 | Implementation | `bmad-sprint-planning`                | Initialize tracking (once per project to sequence the dev cycle) | `sprint-status.yaml`                 |
-| Implementation | `apihug-create-story`                 | Prepare next story for implementation with **ApiHug** way        | `story-[slug].md`                    |
-| Implementation | `apihug-dev-story`                    | Implement the story with **ApiHug** way                          | Working code + tests                 |
-| Implementation | `apihug-proto-review`                 | Review existing proto files against ApiHug proto design rules    | Approved or proto changes requested  |
-| Implementation | `apihug-impl-review`                  | Review implementation code against ApiHug golden rules           | Approved or implementation requested |
-| Implementation | `bmad-code-review`                    | Validate implementation quality                                  | Approved or changes requested        |
+| Implementation | `bmad-create-story`                   | Prepare next story (ApiHug via `_bmad/custom` overlay)           | `story-[slug].md`                    |
+| Implementation | `bmad-dev-story`                      | Implement the story (ApiHug via `_bmad/custom` overlay)          | Working code + tests                 |
+| Implementation | `bmad-code-review`                    | Peer review + ApiHug proto/impl compliance overlay               | Approved or changes requested        |
 | Implementation | `bmad-correct-course`                 | Handle significant mid-sprint changes                            | Updated plan or re-routing           |
 | Implementation | `bmad-retrospective`                  | Review after epic completion                                     | Lessons learned                      |
 
 BMAD [Workflow Map](https://docs.bmad-method.org/reference/workflow-map/)
 
+## ApiHug customize overlay (create / dev / code-review)
+
+Story create, implement, and peer review use stock BMAD skills — **not** separate `apihug-*-story` / `apihug-*-review` skills:
+
+| Invoke | ApiHug behavior from |
+|--------|----------------------|
+| `bmad-create-story` | `_bmad/custom/bmad-create-story.toml` + template/checklist |
+| `bmad-dev-story` | `_bmad/custom/bmad-dev-story.toml` + `apihug-dev-playbook.md` + proto/impl **gates** |
+| `bmad-code-review` | `_bmad/custom/bmad-code-review.toml` + same gates as final compliance pass |
+
+Mid-dev gates (not separate skills): `apihug-proto-review-gate.md`, `apihug-impl-review-gate.md`.  
+Do **not** map these onto `bmad-review-adversarial-general` / `bmad-review-edge-case-hunter` — those remain generic hunter layers inside code-review.  
+Shared L1 constraints: `_bmad/custom/apihug-impl-constraints.md`.  
+Deep guides install to `_bmad/apihug/rules/`. See [How to Customize BMad](https://docs.bmad-method.org/how-to/customize-bmad/).
 
 ## Project Context
 

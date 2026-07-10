@@ -1,0 +1,38 @@
+# Team override for bmad-dev-story — ApiHug (sparse; do not copy full customize.toml)
+#
+# Option B: soft-overlay. BMAD linear steps still run; agent MUST follow
+# apihug-dev-playbook.md for wiring, phases, proto→wire→impl→frontend.
+# Mid-dev review gates: apihug-proto-review-gate.md / apihug-impl-review-gate.md
+# Final peer review: bmad-code-review (also ApiHug-overlaid).
+
+[workflow]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/apihug-impl-constraints.md",
+  "file:{project-root}/_bmad/custom/apihug-dev-playbook.md",
+  "file:{project-root}/_bmad/custom/apihug-proto-review-gate.md",
+  "file:{project-root}/_bmad/custom/apihug-impl-review-gate.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-api-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-database-modeling-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-enum-error-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-golden-rule.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-front-vben-guide.md",
+  "ApiHug contract-first: Proto design → proto review gate → gradlew wire → implement → impl review gate → optional Vben frontend → ui generate → bmad-code-review.",
+  "When playbook and generic BMAD implementation advice conflict, the ApiHug playbook and constraints win.",
+  "Use Dev Agent Record phase markers: Backend Phase Completed, Backend Phase: APPROVED, Frontend Phase Completed.",
+]
+
+activation_steps_prepend = [
+  "ApiHug preflight: Verify {project-root}/_bmad/custom/apihug-dev-playbook.md, apihug-impl-constraints.md, apihug-proto-review-gate.md, and apihug-impl-review-gate.md exist. Verify rules under {project-root}/_bmad/apihug/rules/ for the five guides listed in persistent_facts. If any required file is missing, HALT and report paths.",
+]
+
+activation_steps_append = [
+  "PLAYBOOK OVERRIDE: After greeting, read FULL {project-root}/_bmad/custom/apihug-dev-playbook.md and keep it as the execution authority for the rest of this run.",
+  "Before first code change, execute playbook §0 (project.yaml + hope-wire wiring) and §1 (phase detection). Do not skip domain/module resolution.",
+  "During implementation, map BMAD task-loop steps onto playbook §3 Backend and §4 Frontend. Conditionally load deep rule files by task scope as the playbook specifies (full file reads).",
+  "REVIEW GATES: After proto writes run apihug-proto-review-gate.md; after backend phase run apihug-impl-review-gate.md. Fix CRITICAL before continuing. Do not invoke retired apihug-proto-review / apihug-impl-review skills.",
+  "CHECKLIST OVERRIDE: At completion, validate Definition of Done with {project-root}/_bmad/custom/bmad-dev-story-checklist.md — not the skill-shipped checklist if any. HALT on DoD FAIL.",
+  "If skill vben-expert is installed, invoke it for every frontend task as the playbook requires; if missing, note the gap and still enforce the front Vben guide.",
+]
+
+on_complete = "Remind the user to run `bmad-code-review` (preferably a different model; ApiHug overlay applies). Backend-only stories may still need Frontend Phase if project.yaml hasFront=true."

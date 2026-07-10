@@ -9,7 +9,7 @@ description: Use when implementing or refining APIHug Vben Admin frontend pages 
 
 This skill is the secondary router for APIHug frontend story execution.
 
-- It MUST be invoked for all frontend tasks inside `apihug-dev-story`.
+- It MUST be invoked for all frontend tasks inside `bmad-dev-story` (ApiHug overlay / playbook).
 - It is for code agents designing and implementing frontend pages after the canonical frontend guide has approved the page pattern.
 - It routes the task to the minimum Vben references needed for implementation.
 - It may select multiple frontend sub-modes for the same task.

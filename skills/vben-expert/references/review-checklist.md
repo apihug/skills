@@ -1,6 +1,6 @@
 # Frontend Review Checklist
 
-Use this checklist before marking any frontend task complete in `apihug-dev-story`.
+Use this checklist before marking any frontend task complete in `bmad-dev-story` (ApiHug overlay).
 
 This checklist is for final verification. The canonical rules still live in `{project-root}/_bmad/apihug/rules/apihug-impl-front-vben-guide.md`.
 

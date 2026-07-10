@@ -1,0 +1,27 @@
+# Team override for bmad-create-story — ApiHug (sparse; do not copy full customize.toml)
+#
+# Soft-overrides template/checklist (BMAD has no story_template scalar yet).
+# Rules install path: {project-root}/_bmad/apihug/rules/
+
+[workflow]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/apihug-impl-constraints.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-api-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-database-modeling-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-enum-error-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-golden-rule.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-front-vben-guide.md",
+  "This project uses ApiHug contract-first development. Stories MUST include ApiHug Constraints, ApiHug Developer Guardrails, and ApiHug Implementation Plan sections.",
+  "NEVER suggest forbidden ApiHug patterns (page/size/sort on Request, query logic in ServiceImpl, @PreAuthorize, builder.done(), RuntimeException for business errors, editing src/generated/).",
+  "When frontend work is in scope, Dev Notes MUST include Frontend Execution Hints with frontend_sub_modes[] and Vben behavior notes.",
+]
+
+activation_steps_append = [
+  "ApiHug create-story overlay: Before writing the story file, confirm every file: entry in workflow.persistent_facts loaded successfully. If any {project-root}/_bmad/apihug/rules/*.md or apihug-impl-constraints.md is missing, HALT and report the missing path — do not proceed.",
+  "TEMPLATE OVERRIDE: In Step 5, initialize the story from {project-root}/_bmad/custom/bmad-create-story-template.md — do NOT use the skill-shipped template.md.",
+  "CHECKLIST OVERRIDE: In Step 6, validate the story against {project-root}/_bmad/custom/bmad-create-story-checklist.md — do NOT use the skill-shipped checklist.md. Fix all failures before finalizing.",
+  "After filling template sections, ensure ApiHug Implementation Plan has Proto / Backend / Frontend (if applicable) / Testing task breakdowns aligned with golden rules. Validate story content against forbidden rules in apihug-impl-constraints.md; if any forbidden pattern is suggested, remove it and document the correct pattern.",
+]
+
+on_complete = "Remind the user that the next step is `bmad-dev-story` (ApiHug overlay via _bmad/custom), then `bmad-code-review` when implementation is done."

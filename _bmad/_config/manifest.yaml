@@ -1,22 +1,21 @@
 installation:
-  version: 6.3.0
-  installDate: 2026-04-21T06:36:48.703Z
-  lastUpdated: 2026-04-21T06:36:48.703Z
+  version: 6.10.0
+  installDate: 2026-07-10T13:54:10.918Z
+  lastUpdated: 2026-07-10T13:54:10.918Z
 modules:
   - name: core
-    version: 6.3.0
-    installDate: 2026-04-21T06:36:48.345Z
-    lastUpdated: 2026-04-21T06:36:48.702Z
+    version: 6.10.0
+    installDate: 2026-07-10T13:54:10.700Z
+    lastUpdated: 2026-07-10T13:54:10.911Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
-    version: 6.3.0
-    installDate: 2026-04-21T06:36:48.648Z
-    lastUpdated: 2026-04-21T06:36:48.703Z
+    version: 6.10.0
+    installDate: 2026-07-10T13:54:10.426Z
+    lastUpdated: 2026-07-10T13:54:10.918Z
     source: built-in
     npmPackage: null
     repoUrl: null
 ides:
-  - cursor
   - codex
