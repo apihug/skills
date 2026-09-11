@@ -1,3 +1,4 @@
+<!-- apihug:context -->
 
 ## Repository Agent Context
 
@@ -39,3 +40,4 @@ This repository uses ApiHug contract-first development with BMad workflows. Keep
 - Load only the ApiHug rule files relevant to the changed scope. The workflow overlays in `_bmad/custom/` define when the proto and implementation review gates run.
 - Keep this block free of workflow-specific instructions. Use `_bmad/custom/<skill>.toml` for activation steps, persistent facts, review layers, and completion behavior.
 
+<!-- /apihug:context -->
