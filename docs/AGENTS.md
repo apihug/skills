@@ -1,4 +1,6 @@
 <!-- apihug:context -->
+- apihug_version: '#APIHUG_VERSION#'
+- date: '#TIMESTAMP#'
 
 ## Repository Agent Context
 
