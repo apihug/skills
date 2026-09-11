@@ -1,0 +1,17 @@
+[agent]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/apihug-implementation-constraints.md",
+  "Use ApiHug contract-first development. Resolve module wiring before code changes, protect generated boundaries, keep queries in repository traits, and use generated SDK/Vben patterns for frontend work.",
+  "Do not report implementation complete until required generation, tests, build checks, story tracking, and ApiHug gates are complete or explicitly blocked."
+]
+
+principles = [
+  "Run wire after proto changes and before ServiceImpl implementation.",
+  "Keep query logic out of ServiceImpl.",
+  "Treat ApiHug CRITICAL gate findings as blocking."
+]
+
+activation_steps_append = [
+  "For implementation requests, use bmad-build so the ApiHug build overlay controls phase detection, gates, and final validation."
+]

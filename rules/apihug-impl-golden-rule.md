@@ -952,6 +952,8 @@ void searchUsers(PageableResultBuilder<UserSummary> builder,
                  PageRequest pageParameter);
 ```
 
+`hope.common.spring.data.util.PageableResultHelper#<Domain, View> void transform(final PageableResultBuilder<View> builder, final Page<Domain> data, final Function<Domain, View> mapper)` is best way to transform the domain `org.springframework.data.domain.Page` result to `PageableResultBuilder` result.
+
 #### List Output (`output_repeated: true`)
 
 For simple list responses **without pagination**, use `output_repeated: true`.

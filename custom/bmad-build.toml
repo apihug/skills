@@ -1,0 +1,28 @@
+[workflow]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/apihug-implementation-constraints.md",
+  "file:{project-root}/_bmad/custom/apihug-build-playbook.md",
+  "file:{project-root}/_bmad/custom/apihug-build-dod-checklist.md",
+  "file:{project-root}/_bmad/custom/apihug-proto-review-gate.md",
+  "file:{project-root}/_bmad/custom/apihug-implementation-review-gate.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-api-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-database-modeling-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-enum-error-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-golden-rule.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-front-vben-guide.md",
+  "Use ApiHug contract-first sequencing and treat CRITICAL gate findings as blocking."
+]
+
+activation_steps_prepend = [
+  "Verify the ApiHug custom playbook, constraints, DoD checklist, review gates, and referenced deep guides exist. Halt and report any missing path."
+]
+
+activation_steps_append = [
+  "Read apihug-build-playbook.md fully before implementation and use it for wiring and phase detection.",
+  "Run the proto review gate after proto changes and the implementation review gate after backend implementation. Fix all CRITICAL findings before continuing.",
+  "At completion validate apihug-build-dod-checklist.md and halt on failure.",
+  "Use vben-expert for frontend work when installed and relevant; otherwise apply the loaded frontend guide."
+]
+
+on_complete = "Recommend bmad-code-review and report any remaining ApiHug WARNING or INFO findings."

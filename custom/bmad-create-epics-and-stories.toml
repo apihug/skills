@@ -1,0 +1,26 @@
+[workflow]
+
+persistent_facts = [
+  "file:{project-root}/_bmad/custom/apihug-implementation-constraints.md",
+  "file:{project-root}/_bmad/custom/apihug-story-template.md",
+  "file:{project-root}/_bmad/custom/apihug-story-readiness-checklist.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-api-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-database-modeling-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-proto-enum-error-extension-guide.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-golden-rule.md",
+  "file:{project-root}/_bmad/apihug/rules/apihug-impl-front-vben-guide.md",
+  "Use ApiHug contract-first story planning. Keep each story independently implementable and explicit about proto, backend, frontend, testing, and review work."
+]
+
+activation_steps_prepend = [
+  "Verify all files referenced by workflow.persistent_facts exist. Halt and report the missing path if any required file is unavailable."
+]
+
+activation_steps_append = [
+  "Use apihug-story-template.md as the structural model for individual implementation stories.",
+  "Validate each story with apihug-story-readiness-checklist.md before setting status to ready-for-dev.",
+  "Resolve domain, module, feature, and frontend applicability from project context when available.",
+  "Include concise story-specific rules and source references; do not copy the entire rule corpus into every story."
+]
+
+on_complete = "Recommend bmad-build for implementation and bmad-code-review after implementation."
